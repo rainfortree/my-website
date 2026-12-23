@@ -13,3 +13,15 @@ navigation?.querySelectorAll('a').forEach((link) => {
     navigation.classList.remove('open');
   });
 });
+
+// Allow a direct link to open a particular project.
+function openLinkedProject() {
+  const id = window.location.hash.slice(1);
+  const project = document.getElementById(id);
+  if (project instanceof HTMLDetailsElement) {
+    project.open = true;
+  }
+}
+
+window.addEventListener('hashchange', openLinkedProject);
+openLinkedProject();
